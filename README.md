@@ -29,7 +29,8 @@ Nesse arquivo é possível preencher:
 - feedbacks autorizados;
 - caminhos e legendas das imagens.
 
-Os números de telefone e WhatsApp permanecem vazios conforme solicitado. O Zod valida a estrutura desses dados durante a geração do site.
+O telefone, o WhatsApp e o Instagram oficiais estão preenchidos. O e-mail permanece em branco até sua confirmação. O
+Zod valida a estrutura desses dados durante a geração do site.
 
 Para adicionar fotos, salve os arquivos em `public/images/` e informe no campo `src` um caminho como `/images/nome-da-foto.webp`.
 
@@ -91,6 +92,10 @@ O teste `tests/motion-count.test.ts` protege o requisito mínimo de 30 aplicaç�
 Os feedbacks em `src/data/site.ts` possuem `isMock: true` e são identificados no layout como exemplos visuais. Antes da
 publicação definitiva, substitua-os por relatos autorizados e altere `isMock` para `false`.
 
+Os locais de atendimento também são mantidos em `src/data/site.ts`. A página contempla Campinas, Hortolândia e Vinhedo,
+incluindo Hospital Veterinário Seres, Hospital Veterinário Estimma, Barão Geraldo e Chácara Primavera. O horário exibido
+é o atendimento especializado da Dra. Danielle: segunda a sábado, das 8h às 21h, mediante agendamento.
+
 ## CI/CD e Vercel
 
 O workflow `.github/workflows/ci-cd.yml` executa testes e build em pull requests e pushes. Em um push na branch `main`, o job de deploy publica o artefato na Vercel depois que as validações passam.
@@ -105,6 +110,8 @@ Também é possível conectar o repositório diretamente à Vercel; o arquivo `v
 
 ## Observações editoriais
 
-- Não há números de contato, endereços, fotos reais ou feedbacks fictícios.
+- Telefone, WhatsApp e Instagram estão publicados; o e-mail continua em branco.
+- Locais sem endereço confirmado indicam que o dado será informado no agendamento.
+- Os feedbacks atuais são mocks identificados como exemplos visuais e não devem ser apresentados como relatos reais.
 - O conteúdo do site é informativo e não substitui avaliação veterinária.
 - Fotos de pacientes e feedbacks devem ser publicados somente com autorização.

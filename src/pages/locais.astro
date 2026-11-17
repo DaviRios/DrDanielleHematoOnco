@@ -1,4 +1,6 @@
 ---
+import FadeInText from '@astroanimate/core/FadeInText';
+import ScaleIn from '@astroanimate/core/ScaleIn';
 import PageIntro from '../components/PageIntro.astro';
 import { siteConfig } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -6,35 +8,59 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Locais de atendimento"
-  description="Consulte os locais de atendimento de Danielle Godoy em Oncologia e Hematologia Veterinária."
+  description="Atendimento em Oncologia e Hematologia Veterinária em Campinas, Hortolândia e Vinhedo, de segunda a sábado, das 8h às 21h."
 >
   <PageIntro
     eyebrow="Onde encontrar"
     title="Locais de atendimento"
-    description="Os endereços, horários e orientações de chegada serão organizados aqui para facilitar o seu planejamento."
+    description="Consulte os hospitais e regiões de atendimento em Campinas, Hortolândia e Vinhedo. O local é confirmado no momento do agendamento."
   />
 
   <section class="locations page-section">
     <div class="site-shell">
+      <FadeInText class="locations__heading" enhance duration={0.6} yOffset={18} blur="4px">
+        <div>
+          <p class="eyebrow">Campinas · Hortolândia · Vinhedo</p>
+          <h2 class="section-title">Escolha a região mais conveniente.</h2>
+        </div>
+        <p>Atendimentos de segunda a sábado, das 8h às 21h, sempre mediante agendamento e confirmação da unidade.</p>
+      </FadeInText>
       {siteConfig.locations.length > 0 ? (
         <div class="locations__grid">
           {siteConfig.locations.map((location, index) => (
-            <article class="location-card">
-              <p class="location-card__number">{String(index + 1).padStart(2, '0')}</p>
+            <ScaleIn
+              as="article"
+              class="location-card"
+              enhance
+              initialScale={0.97}
+              duration={600}
+              delay={(index % 3) * 80}
+            >
+              <header class="location-card__header">
+                <p class="location-card__number">{String(index + 1).padStart(2, '0')}</p>
+                <p class="location-card__city">{location.city}</p>
+              </header>
               <h2>{location.name}</h2>
-              {location.address && <p>{location.address}</p>}
+              {location.region && <p class="location-card__region">{location.region}</p>}
+              {location.address && <address>{location.address}</address>}
               {location.schedule && (
-                <p>
-                  <strong>Horários:</strong> {location.schedule}
+                <p class="location-card__schedule">
+                  <strong>Atendimento:</strong> {location.schedule}
                 </p>
               )}
               {location.details && <p>{location.details}</p>}
               {location.mapUrl && (
-                <a class="text-link" href={location.mapUrl} target="_blank" rel="noreferrer">
+                <a
+                  class="text-link"
+                  href={location.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Abrir ${location.name} no mapa`}
+                >
                   Abrir no mapa
                 </a>
               )}
-            </article>
+            </ScaleIn>
           ))}
         </div>
       ) : (
@@ -83,18 +109,53 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   gap: 1rem;
 }
 
+.locations__heading {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: end;
+  gap: 4rem;
+  margin-bottom: 3rem;
+}
+
+.locations__heading > p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
 .location-card {
+  display: flex;
   min-height: 25rem;
+  flex-direction: column;
   border: 1px solid rgba(24, 52, 76, 0.1);
   border-radius: 1.5rem;
   background: var(--white);
   padding: 1.7rem;
 }
 
+.location-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
 .location-card__number {
+  margin: 0;
   color: var(--wine);
   font-size: 0.75rem;
   font-weight: 800;
+}
+
+.location-card__city {
+  margin: 0;
+  border-radius: 999px;
+  background: var(--blush);
+  color: var(--wine-dark);
+  padding: 0.35rem 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .location-card h2,
@@ -105,6 +166,36 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   font-weight: 400;
   letter-spacing: -0.035em;
   line-height: 1.05;
+}
+
+.location-card__region {
+  margin: -0.35rem 0 1rem;
+  color: var(--wine);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.location-card address {
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+  font-style: normal;
+}
+
+.location-card__schedule {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.9rem;
+}
+
+.location-card > p:not(.location-card__number, .location-card__city, .location-card__region, .location-card__schedule) {
+  color: var(--ink-soft);
+}
+
+.location-card .text-link {
+  margin-top: auto;
+  padding-top: 1rem;
 }
 
 .locations__empty {
@@ -179,6 +270,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 @media (max-width: 760px) {
   .locations__grid,
+  .locations__heading,
   .locations__empty,
   .arrival__grid {
     grid-template-columns: 1fr;
