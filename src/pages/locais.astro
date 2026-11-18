@@ -30,7 +30,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           {siteConfig.locations.map((location, index) => (
             <ScaleIn
               as="article"
-              class="location-card"
+              class:list={[
+                'location-card',
+                siteConfig.locations.length % 3 === 2 &&
+                  index >= siteConfig.locations.length - 2 &&
+                  'location-card--wide',
+              ]}
               enhance
               initialScale={0.97}
               duration={600}
@@ -105,7 +110,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <style>
 .locations__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -124,12 +129,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 .location-card {
   display: flex;
+  grid-column: span 2;
   min-height: 25rem;
   flex-direction: column;
   border: 1px solid rgba(24, 52, 76, 0.1);
   border-radius: 1.5rem;
   background: var(--white);
   padding: 1.7rem;
+}
+
+.location-card--wide {
+  grid-column: span 3;
 }
 
 .location-card__header {
@@ -279,6 +289,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .locations__pin {
     width: min(15rem, 72vw);
     margin-inline: auto;
+  }
+
+  .location-card,
+  .location-card--wide {
+    grid-column: auto;
   }
 }
 </style>

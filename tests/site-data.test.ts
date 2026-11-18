@@ -19,8 +19,16 @@ describe('siteConfig', () => {
 
   it('publica as cidades e o horário de atendimento informados', () => {
     const cities = new Set(siteConfig.locations.map((location) => location.city));
+    const locationNames = siteConfig.locations.map((location) => location.name);
 
     expect(cities).toEqual(new Set(['Campinas', 'Hortolândia', 'Vinhedo']));
+    expect(locationNames).toEqual([
+      'Hospital Veterinário Seres',
+      'Barão Geraldo',
+      'Chácara Primavera',
+      'Atendimento em Hortolândia',
+      'Atendimento em Vinhedo',
+    ]);
     expect(siteConfig.locations.every((location) => location.schedule === 'Segunda a sábado, das 8h às 21h')).toBe(
       true,
     );

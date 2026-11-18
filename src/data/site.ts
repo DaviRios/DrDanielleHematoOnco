@@ -80,17 +80,6 @@ export const siteConfig: SiteConfig = siteConfigSchema.parse({
         'https://www.google.com/maps/search/?api=1&query=Hospital+Veterinario+Seres+Av+Jose+de+Sousa+Campos+200+Campinas',
     },
     {
-      id: 'estimma-campinas',
-      name: 'Hospital Veterinário Estimma',
-      city: 'Campinas',
-      region: 'Jardim Santana',
-      address: 'R. Bento de Arruda Camargo, 352 — Campinas, SP',
-      schedule: 'Segunda a sábado, das 8h às 21h',
-      details: 'Atendimento especializado da Dra. Danielle mediante agendamento.',
-      mapUrl:
-        'https://www.google.com/maps/search/?api=1&query=Hospital+Veterinario+Estimma+Rua+Bento+de+Arruda+Camargo+352+Campinas',
-    },
-    {
       id: 'barao-geraldo',
       name: 'Barão Geraldo',
       city: 'Campinas',

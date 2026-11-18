@@ -93,8 +93,8 @@ Os feedbacks em `src/data/site.ts` possuem `isMock: true` e são identificados n
 publicação definitiva, substitua-os por relatos autorizados e altere `isMock` para `false`.
 
 Os locais de atendimento também são mantidos em `src/data/site.ts`. A página contempla Campinas, Hortolândia e Vinhedo,
-incluindo Hospital Veterinário Seres, Hospital Veterinário Estimma, Barão Geraldo e Chácara Primavera. O horário exibido
-é o atendimento especializado da Dra. Danielle: segunda a sábado, das 8h às 21h, mediante agendamento.
+incluindo Hospital Veterinário Seres, Barão Geraldo e Chácara Primavera. O horário exibido é o atendimento especializado
+da Dra. Danielle: segunda a sábado, das 8h às 21h, mediante agendamento.
 
 ## CI/CD e Vercel
 
