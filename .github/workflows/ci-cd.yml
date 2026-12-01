@@ -44,6 +44,12 @@ jobs:
       - name: Validar tipos e gerar build SSG
         run: pnpm build
 
+      - name: Instalar Chromium para os testes de navegação
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: Testar o site gerado no navegador
+        run: pnpm test:e2e
+
   deploy:
     name: Deploy de produção na Vercel
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

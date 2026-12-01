@@ -51,9 +51,11 @@ pnpm build
 ```
 
 O Biome é responsável pelo lint e pela formatação. Para aplicar correções automáticas,
-use `pnpm lint:fix` e `pnpm format`. Os testes unitários e de componentes são executados
-com Vitest através de `pnpm test`. O comando `pnpm quality`, usado no CI, verifica em
-uma única etapa o lint, a formatação e a organização dos imports.
+use `pnpm lint:fix` e `pnpm format`. Os testes unitários são executados com Vitest por meio de `pnpm test`.
+O comando `pnpm quality`, usado no CI, verifica o lint, a formatação e a organização dos imports.
+
+Para testar a navegação em Chromium, rode `pnpm exec playwright install --only-shell chromium`,
+`pnpm build` e `pnpm test:e2e`. O Playwright inicia a prévia do build local durante os testes.
 
 O `pnpm-lock.yaml` deve ser versionado para garantir instalações reproduzíveis no desenvolvimento e no CI.
 
@@ -72,9 +74,9 @@ configure `SITE_URL` na Vercel com o domínio definitivo, conforme o exemplo em 
 
 ## Estado de carregamento
 
-O componente `src/components/PageLoader.astro` exibe um loader acessível durante o carregamento inicial e entre
-navegações completas. Ele permanece visível por pelo menos 550 ms para evitar um flash imperceptível e respeita
-`prefers-reduced-motion`.
+O componente `src/components/PageLoader.astro` exibe um indicador discreto quando o carregamento ultrapassa 180 ms.
+O conteúdo permanece interativo enquanto o indicador está visível. Ele some assim que o carregamento termina ou
+após cinco segundos e respeita `prefers-reduced-motion`.
 
 ## Animações
 
@@ -98,7 +100,8 @@ da Dra. Danielle: segunda a sábado, das 8h às 21h, mediante agendamento.
 
 ## CI/CD e Vercel
 
-O workflow `.github/workflows/ci-cd.yml` executa testes e build em pull requests e pushes. Em um push na branch `main`, o job de deploy publica o artefato na Vercel depois que as validações passam.
+O workflow `.github/workflows/ci-cd.yml` executa Vitest, Biome, build e testes de navegação com Playwright em pull requests e
+pushes para `main`. O job de deploy para a Vercel depende dessas validações.
 
 Configure estes secrets no GitHub:
 

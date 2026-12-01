@@ -7,7 +7,7 @@ const channels = [
   {
     label: 'Telefone',
     value: siteConfig.contact.phone,
-    href: siteConfig.contact.phone ? `tel:${siteConfig.contact.phone.replace(/\D/g, '')}` : '',
+    href: siteConfig.contact.phone ? `tel:${siteConfig.contact.phone.replace(/[^+\d]/g, '')}` : '',
   },
   {
     label: 'WhatsApp',
